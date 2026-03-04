@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>AI Analytics Dashboard</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+<h2>Total Sales: ₹ {{ total_sales }}</h2>
+<h2>Total Orders: {{ total_orders }}</h2>
+
+<canvas id="salesChart"></canvas>
+
+<script>
+
+const monthlyData = {{ monthly_sales | tojson }};
+
+console.log("Data received:", monthlyData);
+
+const labels = monthlyData.map(item => item.month);
+const values = monthlyData.map(item => item.total_amount);
+
+new Chart(document.getElementById("salesChart"), {
+    type: "line",
+    data: {
+        labels: labels,
+        datasets: [{
+            label: "Monthly Sales",
+            data: values
+        }]
+    }
+});
+
+</script>
+
+</body>
+</html>
